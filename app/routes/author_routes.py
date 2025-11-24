@@ -1,0 +1,1 @@
+# Author routes - placeholder for future implementation

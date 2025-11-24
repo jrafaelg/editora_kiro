@@ -1,0 +1,118 @@
+<!-- Exemplo de como usar o BookForm com autocomplete de autores -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Livro - Book Organizer</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Author Autocomplete CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/author-autocomplete.css') }}">
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="mb-0">Adicionar Novo Livro</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST">
+                            {{ form.hidden_tag() }}
+                            
+                            <!-- Título -->
+                            <div class="form-group mb-3">
+                                {{ form.title.label(class="form-label") }}
+                                {{ form.title(class="form-control") }}
+                                {% if form.title.errors %}
+                                    <div class="text-danger small">
+                                        {% for error in form.title.errors %}
+                                            <div>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Ano de Publicação -->
+                            <div class="form-group mb-3">
+                                {{ form.publication_year.label(class="form-label") }}
+                                {{ form.publication_year(class="form-control") }}
+                                {% if form.publication_year.errors %}
+                                    <div class="text-danger small">
+                                        {% for error in form.publication_year.errors %}
+                                            <div>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- ISBN -->
+                            <div class="form-group mb-3">
+                                {{ form.isbn.label(class="form-label") }}
+                                {{ form.isbn(class="form-control") }}
+                                {% if form.isbn.errors %}
+                                    <div class="text-danger small">
+                                        {% for error in form.isbn.errors %}
+                                            <div>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Autores com Autocomplete -->
+                            <div class="form-group mb-3">
+                                {{ form.authors_input.label(class="form-label") }}
+                                {{ form.authors_input(class="form-control author-autocomplete") }}
+                                {{ form.authors_selected() }}
+                                
+                                <div class="form-text">
+                                    Digite pelo menos 2 caracteres para buscar autores
+                                </div>
+                                
+                                {% if form.authors_selected.errors %}
+                                    <div class="text-danger small">
+                                        {% for error in form.authors_selected.errors %}
+                                            <div>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Editora -->
+                            <div class="form-group mb-3">
+                                {{ form.publisher_id.label(class="form-label") }}
+                                {{ form.publisher_id(class="form-control") }}
+                                {% if form.publisher_id.errors %}
+                                    <div class="text-danger small">
+                                        {% for error in form.publisher_id.errors %}
+                                            <div>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Botões -->
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="{{ url_for('main.books') }}" class="btn btn-secondary me-md-2">
+                                    Cancelar
+                                </a>
+                                {{ form.submit(class="btn btn-primary") }}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Author Autocomplete JS -->
+    <script src="{{ url_for('static', filename='js/author-autocomplete.js') }}"></script>
+</body>
+</html>

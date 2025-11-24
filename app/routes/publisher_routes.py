@@ -1,0 +1,1 @@
+# Publisher routes - placeholder for future implementation
